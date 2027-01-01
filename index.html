@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدث 20 دقيقة - تبادل اللغات</title>
+    <script src="https://unpkg.com"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
+        .card { background: #1e293b; padding: 30px; border-radius: 16px; width: 90%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        select, button { width: 100%; padding: 14px; margin-top: 15px; border-radius: 10px; border: none; font-size: 16px; font-weight: bold; }
+        select { background: #334155; color: white; }
+        .btn-call { background: #22c55e; color: white; cursor: pointer; }
+        .btn-end { background: #ef4444; color: white; cursor: pointer; }
+        .btn-mute { background: #eab308; color: black; cursor: pointer; }
+        .timer { font-size: 48px; font-weight: bold; margin: 20px 0; color: #38bdf8; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card" id="home-screen">
+    <h2>🎙️ محادثة 20 دقيقة</h2>
+    <p>اختر اللغة التي تريد ممارستها الآن:</p>
+    <select id="language">
+        <option value="german">الألمانية (Deutsch)</option>
+        <option value="english">الإنجليزية (English)</option>
+        <option value="french">الفرنسية (Français)</option>
+        <option value="spanish">الإسبانية (Español)</option>
+    </select>
+    <button class="btn-call" onclick="startSearch()">ابدأ الاتصال الآن</button>
+</div>
+
+<div class="card hidden" id="waiting-screen">
+    <h3>⏳ جاري البحث عن شريك...</h3>
+    <p id="wait-lang"></p>
+    <button class="btn-end" onclick="cancelSearch()">إلغاء البحث</button>
+</div>
+
+<div class="card hidden" id="call-screen">
+    <h3>🟢 متصل الآن</h3>
+    <div class="timer" id="timer">20:00</div>
+    <button class="btn-mute" id="mute-btn" onclick="toggleMute()">كتم الصوت (Mute)</button>
+    <button class="btn-end" onclick="endCall()">إنهاء المكالمة</button>
+    <audio id="remote-audio" autoplay></audio>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
